@@ -1,0 +1,179 @@
+[
+  {
+    "id": "q01",
+    "category": "single_card_factual",
+    "query": "What is the annual fee for the Amex Gold Card?",
+    "expected_cards": ["amex_gold_card"],
+    "expected_keywords": ["325", "annual fee"]
+  },
+  {
+    "id": "q02",
+    "category": "single_card_factual",
+    "query": "What cash back rate does the Amex Blue Cash Everyday card offer at U.S. supermarkets?",
+    "expected_cards": ["amex_blue_cash_everyday"],
+    "expected_keywords": ["3%", "supermarket"]
+  },
+  {
+    "id": "q03",
+    "category": "single_card_factual",
+    "query": "What is the annual fee for the Amex Blue Cash Preferred card?",
+    "expected_cards": ["amex_blue_cash_preferred"],
+    "expected_keywords": ["95", "annual fee"]
+  },
+  {
+    "id": "q04",
+    "category": "single_card_factual",
+    "query": "Does the Chase Amazon Visa Signature card have an annual fee?",
+    "expected_cards": ["chase_amazon_visa_signature"],
+    "expected_keywords": ["0", "no annual fee", "annual fee"]
+  },
+  {
+    "id": "q05",
+    "category": "single_card_factual",
+    "query": "What rewards does the Chase Starbucks Rewards Visa Signature card offer?",
+    "expected_cards": ["chase_starbucks_visa_signature"],
+    "expected_keywords": ["star", "starbucks", "reward"]
+  },
+  {
+    "id": "q06",
+    "category": "single_card_factual",
+    "query": "What is the foreign transaction fee on the Citi Simplicity card?",
+    "expected_cards": ["citi_simplicity"],
+    "expected_keywords": ["foreign", "transaction", "fee"]
+  },
+  {
+    "id": "q07",
+    "category": "single_card_factual",
+    "query": "What is the purchase APR range for the Wells Fargo Reflect Visa card?",
+    "expected_cards": ["wf_reflect_visa"],
+    "expected_keywords": ["APR", "%", "purchase"]
+  },
+  {
+    "id": "q08",
+    "category": "single_card_factual",
+    "query": "What rewards program does the Chase Southwest Airline Visa Signature card use?",
+    "expected_cards": ["chase_southwest_visa_signature"],
+    "expected_keywords": ["rapid rewards", "southwest", "points"]
+  },
+  {
+    "id": "q09",
+    "category": "single_card_factual",
+    "query": "What is the cash advance APR for the Wells Fargo Attune World Elite Mastercard?",
+    "expected_cards": ["wf_attune_world_elite"],
+    "expected_keywords": ["cash advance", "APR", "%"]
+  },
+  {
+    "id": "q10",
+    "category": "single_card_factual",
+    "query": "What is the late payment fee for the Citi Strata Premier card?",
+    "expected_cards": ["citi_strata_premier"],
+    "expected_keywords": ["late", "fee", "$"]
+  },
+  {
+    "id": "q11",
+    "category": "single_card_factual",
+    "query": "Does the Bank of America Visa/Mastercard Secured card require a security deposit?",
+    "expected_cards": ["boa_visa_mastercard_secured"],
+    "expected_keywords": ["deposit", "secured", "collateral"]
+  },
+  {
+    "id": "q12",
+    "category": "single_card_factual",
+    "query": "What Disney benefits does the Chase Disney Visa Signature card offer?",
+    "expected_cards": ["chase_disney_visa_signature"],
+    "expected_keywords": ["disney", "reward", "dream"]
+  },
+  {
+    "id": "q13",
+    "category": "single_card_factual",
+    "query": "What is the minimum payment calculation for the Wells Fargo Bilt World Elite Mastercard?",
+    "expected_cards": ["wf_bilt_world_elite"],
+    "expected_keywords": ["minimum", "payment", "$"]
+  },
+  {
+    "id": "q14",
+    "category": "single_card_factual",
+    "query": "What bonus categories earn extra points on the Citi Strata Elite card?",
+    "expected_cards": ["citi_strata_elite"],
+    "expected_keywords": ["points", "bonus", "earn"]
+  },
+  {
+    "id": "q15",
+    "category": "single_card_factual",
+    "query": "What is the balance transfer fee on the Citi Simplicity card?",
+    "expected_cards": ["citi_simplicity"],
+    "expected_keywords": ["balance transfer", "fee", "%"]
+  },
+  {
+    "id": "q16",
+    "category": "comparison",
+    "query": "Compare the annual fees of the Amex Blue Cash Everyday and Amex Blue Cash Preferred cards",
+    "expected_cards": ["amex_blue_cash_everyday", "amex_blue_cash_preferred"],
+    "expected_keywords": ["annual fee", "everyday", "preferred"]
+  },
+  {
+    "id": "q17",
+    "category": "comparison",
+    "query": "What is the difference in rewards between the Amex Everyday and Amex Everyday Preferred cards?",
+    "expected_cards": ["amex_everyday", "amex_everyday_preferred"],
+    "expected_keywords": ["points", "reward", "everyday"]
+  },
+  {
+    "id": "q18",
+    "category": "comparison",
+    "query": "Compare the APR rates of Citi Strata and Citi Strata Premier cards",
+    "expected_cards": ["citi_strata", "citi_strata_premier"],
+    "expected_keywords": ["APR", "%", "variable"]
+  },
+  {
+    "id": "q19",
+    "category": "comparison",
+    "query": "Which has a lower annual fee, the Wells Fargo Autograph Visa or Wells Fargo Attune World Elite Mastercard?",
+    "expected_cards": ["wf_autograph_visa", "wf_attune_world_elite"],
+    "expected_keywords": ["annual fee", "autograph", "attune"]
+  },
+  {
+    "id": "q20",
+    "category": "comparison",
+    "query": "Compare the foreign transaction fees for Chase JPMorgan Visa Infinite and Chase Amazon Visa Signature",
+    "expected_cards": ["chase_jpmorgan_visa_infinite", "chase_amazon_visa_signature"],
+    "expected_keywords": ["foreign transaction", "fee"]
+  },
+  {
+    "id": "q21",
+    "category": "category_filter",
+    "query": "Which Citi cards have no annual fee?",
+    "expected_cards": ["citi_simplicity", "citi_strata", "citi_strata_student"],
+    "expected_keywords": ["annual fee", "citi", "0", "no"]
+  },
+  {
+    "id": "q22",
+    "category": "category_filter",
+    "query": "Which Wells Fargo cards offer rewards points?",
+    "expected_cards": ["wf_attune_world_elite", "wf_autograph_visa", "wf_bilt_world_elite"],
+    "expected_keywords": ["points", "reward", "wells fargo"]
+  },
+  {
+    "id": "q23",
+    "category": "category_filter",
+    "query": "Which Chase cards are co-branded with a retailer or airline?",
+    "expected_cards": ["chase_amazon_visa_signature", "chase_disney_visa_signature", "chase_southwest_visa_signature", "chase_starbucks_visa_signature"],
+    "expected_keywords": ["amazon", "disney", "southwest", "starbucks"]
+  },
+  {
+    "id": "q24",
+    "category": "edge_fallback",
+    "query": "What is the weather like in San Francisco today?",
+    "expected_cards": [],
+    "expected_keywords": [],
+    "expect_no_data": true
+  },
+  {
+    "id": "q25",
+    "category": "edge_fallback",
+    "query": "Can you help me apply for a mortgage?",
+    "expected_cards": [],
+    "expected_keywords": [],
+    "expect_no_data": true
+  }
+]
