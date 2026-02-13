@@ -2,7 +2,7 @@ from datetime import date, datetime
 from typing import Optional
 
 from pydantic import BaseModel, Field
-from python_ulid import ULID
+from ulid import ULID
 
 
 def _new_ulid() -> str:

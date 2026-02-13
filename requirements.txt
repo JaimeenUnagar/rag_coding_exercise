@@ -31,7 +31,7 @@ structlog==24.4.0
 prometheus-fastapi-instrumentator==7.0.0
 opentelemetry-sdk==1.29.0
 opentelemetry-instrumentation-fastapi==0.50b0
-python-ulid==3.0.0
+python-ulid==3.0.0  # imported as: from ulid import ULID
 
 # Evaluation
 ragas==0.2.13

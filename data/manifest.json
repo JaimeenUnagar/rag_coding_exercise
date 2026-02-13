@@ -1,0 +1,200 @@
+[
+  {
+    "s3_key": "amex/blue_cash_everyday.pdf",
+    "card_id": "amex_blue_cash_everyday",
+    "card_name": "Amex Blue Cash Everyday",
+    "issuer": "Amex",
+    "category": "credit_card_agreement",
+    "effective_date": "2024-01-01",
+    "source_url": "https://www.americanexpress.com"
+  },
+  {
+    "s3_key": "amex/blue_cash_preferred.pdf",
+    "card_id": "amex_blue_cash_preferred",
+    "card_name": "Amex Blue Cash Preferred",
+    "issuer": "Amex",
+    "category": "credit_card_agreement",
+    "effective_date": "2024-01-01",
+    "source_url": "https://www.americanexpress.com"
+  },
+  {
+    "s3_key": "amex/everyday.pdf",
+    "card_id": "amex_everyday",
+    "card_name": "Amex Everyday",
+    "issuer": "Amex",
+    "category": "credit_card_agreement",
+    "effective_date": "2024-01-01",
+    "source_url": "https://www.americanexpress.com"
+  },
+  {
+    "s3_key": "amex/everyday_preferred.pdf",
+    "card_id": "amex_everyday_preferred",
+    "card_name": "Amex Everyday Preferred",
+    "issuer": "Amex",
+    "category": "credit_card_agreement",
+    "effective_date": "2024-01-01",
+    "source_url": "https://www.americanexpress.com"
+  },
+  {
+    "s3_key": "amex/gold_card.pdf",
+    "card_id": "amex_gold_card",
+    "card_name": "Amex Gold Card",
+    "issuer": "Amex",
+    "category": "credit_card_agreement",
+    "effective_date": "2024-01-01",
+    "source_url": "https://www.americanexpress.com"
+  },
+  {
+    "s3_key": "bank_of_america/mastercard_elite.pdf",
+    "card_id": "boa_mastercard_elite",
+    "card_name": "Bank of America Mastercard Elite",
+    "issuer": "Bank of America",
+    "category": "credit_card_agreement",
+    "effective_date": "2024-01-01",
+    "source_url": "https://www.bankofamerica.com"
+  },
+  {
+    "s3_key": "bank_of_america/visa_mastercard_platinum_signature_world_infinite.pdf",
+    "card_id": "boa_visa_mastercard_platinum",
+    "card_name": "Bank of America Visa/Mastercard Platinum Signature World Infinite",
+    "issuer": "Bank of America",
+    "category": "credit_card_agreement",
+    "effective_date": "2024-01-01",
+    "source_url": "https://www.bankofamerica.com"
+  },
+  {
+    "s3_key": "bank_of_america/visa_mastercard_secured.pdf",
+    "card_id": "boa_visa_mastercard_secured",
+    "card_name": "Bank of America Visa/Mastercard Secured",
+    "issuer": "Bank of America",
+    "category": "credit_card_agreement",
+    "effective_date": "2024-01-01",
+    "source_url": "https://www.bankofamerica.com"
+  },
+  {
+    "s3_key": "chase/amazon_visa_signature.pdf",
+    "card_id": "chase_amazon_visa_signature",
+    "card_name": "Chase Amazon Visa Signature",
+    "issuer": "Chase",
+    "category": "credit_card_agreement",
+    "effective_date": "2024-01-01",
+    "source_url": "https://www.chase.com"
+  },
+  {
+    "s3_key": "chase/disney_visa_signature.pdf",
+    "card_id": "chase_disney_visa_signature",
+    "card_name": "Chase Disney Visa Signature",
+    "issuer": "Chase",
+    "category": "credit_card_agreement",
+    "effective_date": "2024-01-01",
+    "source_url": "https://www.chase.com"
+  },
+  {
+    "s3_key": "chase/jpmorgan_visa_infinite.pdf",
+    "card_id": "chase_jpmorgan_visa_infinite",
+    "card_name": "Chase JPMorgan Visa Infinite",
+    "issuer": "Chase",
+    "category": "credit_card_agreement",
+    "effective_date": "2024-01-01",
+    "source_url": "https://www.chase.com"
+  },
+  {
+    "s3_key": "chase/southwest_airline_visa_signature.pdf",
+    "card_id": "chase_southwest_visa_signature",
+    "card_name": "Chase Southwest Airline Visa Signature",
+    "issuer": "Chase",
+    "category": "credit_card_agreement",
+    "effective_date": "2024-01-01",
+    "source_url": "https://www.chase.com"
+  },
+  {
+    "s3_key": "chase/starbucks_rewards_visa_signature.pdf",
+    "card_id": "chase_starbucks_visa_signature",
+    "card_name": "Chase Starbucks Rewards Visa Signature",
+    "issuer": "Chase",
+    "category": "credit_card_agreement",
+    "effective_date": "2024-01-01",
+    "source_url": "https://www.chase.com"
+  },
+  {
+    "s3_key": "citi/citi_simplicity.pdf",
+    "card_id": "citi_simplicity",
+    "card_name": "Citi Simplicity",
+    "issuer": "Citi",
+    "category": "credit_card_agreement",
+    "effective_date": "2024-01-01",
+    "source_url": "https://www.citi.com"
+  },
+  {
+    "s3_key": "citi/citi_strata.pdf",
+    "card_id": "citi_strata",
+    "card_name": "Citi Strata",
+    "issuer": "Citi",
+    "category": "credit_card_agreement",
+    "effective_date": "2024-01-01",
+    "source_url": "https://www.citi.com"
+  },
+  {
+    "s3_key": "citi/citi_strata_elite.pdf",
+    "card_id": "citi_strata_elite",
+    "card_name": "Citi Strata Elite",
+    "issuer": "Citi",
+    "category": "credit_card_agreement",
+    "effective_date": "2024-01-01",
+    "source_url": "https://www.citi.com"
+  },
+  {
+    "s3_key": "citi/citi_strata_premier.pdf",
+    "card_id": "citi_strata_premier",
+    "card_name": "Citi Strata Premier",
+    "issuer": "Citi",
+    "category": "credit_card_agreement",
+    "effective_date": "2024-01-01",
+    "source_url": "https://www.citi.com"
+  },
+  {
+    "s3_key": "citi/citi_strata_student.pdf",
+    "card_id": "citi_strata_student",
+    "card_name": "Citi Strata Student",
+    "issuer": "Citi",
+    "category": "credit_card_agreement",
+    "effective_date": "2024-01-01",
+    "source_url": "https://www.citi.com"
+  },
+  {
+    "s3_key": "wells_fargo/attune_world_elite_mastercard.pdf",
+    "card_id": "wf_attune_world_elite",
+    "card_name": "Wells Fargo Attune World Elite Mastercard",
+    "issuer": "Wells Fargo",
+    "category": "credit_card_agreement",
+    "effective_date": "2024-01-01",
+    "source_url": "https://www.wellsfargo.com"
+  },
+  {
+    "s3_key": "wells_fargo/autograph_visa.pdf",
+    "card_id": "wf_autograph_visa",
+    "card_name": "Wells Fargo Autograph Visa",
+    "issuer": "Wells Fargo",
+    "category": "credit_card_agreement",
+    "effective_date": "2024-01-01",
+    "source_url": "https://www.wellsfargo.com"
+  },
+  {
+    "s3_key": "wells_fargo/bilt_world_elite_mastercard.pdf",
+    "card_id": "wf_bilt_world_elite",
+    "card_name": "Wells Fargo Bilt World Elite Mastercard",
+    "issuer": "Wells Fargo",
+    "category": "credit_card_agreement",
+    "effective_date": "2024-01-01",
+    "source_url": "https://www.wellsfargo.com"
+  },
+  {
+    "s3_key": "wells_fargo/reflect_visa.pdf",
+    "card_id": "wf_reflect_visa",
+    "card_name": "Wells Fargo Reflect Visa",
+    "issuer": "Wells Fargo",
+    "category": "credit_card_agreement",
+    "effective_date": "2024-01-01",
+    "source_url": "https://www.wellsfargo.com"
+  }
+]
