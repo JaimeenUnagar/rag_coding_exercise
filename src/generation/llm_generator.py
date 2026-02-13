@@ -20,9 +20,7 @@ class LLMGenerator:
     MAX_TOKENS = 1024
     TEMPERATURE = 0.0
 
-    async def generate_stream(
-        self, messages: list[dict]
-    ) -> AsyncGenerator[str, None]:
+    async def generate_stream(self, messages: list[dict]) -> AsyncGenerator[str, None]:
         client = get_client()
         async with client.messages.stream(
             model=self.MODEL,

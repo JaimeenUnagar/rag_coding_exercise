@@ -36,3 +36,7 @@ python-ulid==3.0.0  # imported as: from ulid import ULID
 # Evaluation
 ragas==0.2.13
 datasets==3.2.0
+
+# Dev tooling
+black==24.10.0
+ruff==0.9.10

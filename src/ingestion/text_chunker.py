@@ -12,10 +12,10 @@ ENCODER = tiktoken.get_encoding("cl100k_base")
 
 # Section heading patterns (in priority order)
 _SECTION_PATTERNS = [
-    re.compile(r"^\d+\.\d+\s+[A-Z]"),           # 1.1 HEADING
-    re.compile(r"^\d+\.\s+[A-Z]"),               # 1. HEADING
-    re.compile(r"^[A-Z][A-Z\s]{4,}$"),           # ALL CAPS LINE
-    re.compile(r"^(SECTION|PART|ARTICLE)\s+\w"), # SECTION / PART / ARTICLE
+    re.compile(r"^\d+\.\d+\s+[A-Z]"),  # 1.1 HEADING
+    re.compile(r"^\d+\.\s+[A-Z]"),  # 1. HEADING
+    re.compile(r"^[A-Z][A-Z\s]{4,}$"),  # ALL CAPS LINE
+    re.compile(r"^(SECTION|PART|ARTICLE)\s+\w"),  # SECTION / PART / ARTICLE
 ]
 
 CHUNK_TARGET = 512

@@ -8,7 +8,10 @@ interface Props {
 }
 
 function stripCitations(text: string): string {
-  return text.replace(/\[\d+\](\[\d+\])*/g, "").replace(/ {2,}/g, " ").trim();
+  return text
+    .replace(/\[\d+\](\[\d+\])*/g, "")
+    .replace(/ {2,}/g, " ")
+    .trim();
 }
 
 export default function StreamingMessage({ text, streaming }: Props) {
@@ -20,7 +23,7 @@ export default function StreamingMessage({ text, streaming }: Props) {
     <div className="md-answer">
       <ReactMarkdown>{display}</ReactMarkdown>
       {streaming && (
-        <span className="inline-block w-1.5 h-4 ml-0.5 bg-blue-500 align-text-bottom animate-pulse" />
+        <span className="ml-0.5 inline-block h-4 w-1.5 animate-pulse bg-blue-500 align-text-bottom" />
       )}
     </div>
   );

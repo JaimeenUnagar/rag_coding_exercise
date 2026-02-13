@@ -29,10 +29,7 @@ def build_prompt(query: str, ranked_chunks: list[RankedChunk]) -> list[dict]:
         chunk = rc.chunk
         clean_text = _clean_chunk_text(chunk.text)
         section = f" — {chunk.section}" if chunk.section else ""
-        block = (
-            f"[{i}] {chunk.card_name}{section}\n"
-            f"{clean_text}"
-        )
+        block = f"[{i}] {chunk.card_name}{section}\n" f"{clean_text}"
         context_blocks.append(block)
 
     context = "\n\n".join(context_blocks)

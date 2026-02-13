@@ -6,9 +6,7 @@ from src.models.schemas import Citation, RankedChunk
 class CitationProcessor:
     _MARKER_RE = re.compile(r"\[(\d+)\]")
 
-    def process(
-        self, answer: str, ranked_chunks: list[RankedChunk]
-    ) -> list[Citation]:
+    def process(self, answer: str, ranked_chunks: list[RankedChunk]) -> list[Citation]:
         """
         Extract [N] markers from the answer and map them to RankedChunk metadata.
         Returns only citations that are actually referenced in the answer,

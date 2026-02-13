@@ -1,4 +1,3 @@
-
 import asyncpg
 
 from src.db.client import get_pool

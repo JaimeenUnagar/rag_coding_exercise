@@ -10,12 +10,44 @@ body {
 }
 
 /* Markdown answer styles */
-.md-answer { font-size: 0.875rem; line-height: 1.7; color: #1f2937; }
-.md-answer p { margin: 0 0 1rem 0; font-weight: 400; }
-.md-answer p:last-child { margin-bottom: 0; }
-.md-answer ul { margin: 0 0 0.75rem 1rem; list-style: disc; }
-.md-answer ol { margin: 0 0 0.75rem 1rem; list-style: decimal; }
-.md-answer li { margin-bottom: 0.25rem; font-weight: 400; }
-.md-answer strong { font-weight: 600; color: #111827; }
-.md-answer h1, .md-answer h2, .md-answer h3 { font-size: 0.875rem; font-weight: 600; margin: 0.75rem 0 0.25rem; }
-.md-answer code { background: #f3f4f6; padding: 0.1rem 0.3rem; border-radius: 3px; font-size: 0.8rem; }
+.md-answer {
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: #1f2937;
+}
+.md-answer p {
+  margin: 0 0 1rem 0;
+  font-weight: 400;
+}
+.md-answer p:last-child {
+  margin-bottom: 0;
+}
+.md-answer ul {
+  margin: 0 0 0.75rem 1rem;
+  list-style: disc;
+}
+.md-answer ol {
+  margin: 0 0 0.75rem 1rem;
+  list-style: decimal;
+}
+.md-answer li {
+  margin-bottom: 0.25rem;
+  font-weight: 400;
+}
+.md-answer strong {
+  font-weight: 600;
+  color: #111827;
+}
+.md-answer h1,
+.md-answer h2,
+.md-answer h3 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin: 0.75rem 0 0.25rem;
+}
+.md-answer code {
+  background: #f3f4f6;
+  padding: 0.1rem 0.3rem;
+  border-radius: 3px;
+  font-size: 0.8rem;
+}

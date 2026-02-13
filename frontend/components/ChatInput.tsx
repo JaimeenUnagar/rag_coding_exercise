@@ -32,7 +32,7 @@ export default function ChatInput({ onSubmit, disabled }: Props) {
   }
 
   return (
-    <div className="border border-gray-200 rounded-xl bg-white shadow-sm p-3 flex flex-col gap-2">
+    <div className="flex flex-col gap-2 rounded-xl border border-gray-200 bg-white p-3 shadow-sm">
       <textarea
         ref={textareaRef}
         value={value}
@@ -43,26 +43,21 @@ export default function ChatInput({ onSubmit, disabled }: Props) {
         maxLength={MAX_LENGTH}
         rows={3}
         className={clsx(
-          "w-full resize-none text-sm outline-none text-gray-800 placeholder-gray-400",
-          disabled && "opacity-50 cursor-not-allowed"
+          "w-full resize-none text-sm text-gray-800 placeholder-gray-400 outline-none",
+          disabled && "cursor-not-allowed opacity-50"
         )}
       />
       <div className="flex items-center justify-between">
-        <span
-          className={clsx(
-            "text-xs",
-            remaining < 50 ? "text-red-500" : "text-gray-400"
-          )}
-        >
+        <span className={clsx("text-xs", remaining < 50 ? "text-red-500" : "text-gray-400")}>
           {remaining} characters left
         </span>
         <button
           onClick={handleSubmit}
           disabled={disabled || !value.trim()}
           className={clsx(
-            "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors",
+            "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors",
             disabled || !value.trim()
-              ? "bg-gray-100 text-gray-400 cursor-not-allowed"
+              ? "cursor-not-allowed bg-gray-100 text-gray-400"
               : "bg-blue-600 text-white hover:bg-blue-700"
           )}
         >

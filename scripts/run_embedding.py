@@ -63,7 +63,11 @@ async def run(input_path: Path) -> None:
         batch_num = i // BATCH_SIZE + 1
         total_batches = (len(chunks) + BATCH_SIZE - 1) // BATCH_SIZE
 
-        print(f"  Batch {batch_num}/{total_batches} — embedding {len(batch)} chunks...", end=" ", flush=True)
+        print(
+            f"  Batch {batch_num}/{total_batches} — embedding {len(batch)} chunks...",
+            end=" ",
+            flush=True,
+        )
 
         texts = [c.text for c in batch]
         embeddings = await embedding_service.embed_documents(texts)

@@ -11,6 +11,7 @@ Usage:
     python evaluation/run_eval.py
     python evaluation/run_eval.py --dataset evaluation/golden_dataset.json --api http://localhost:8000
 """
+
 import argparse
 import json
 import time
@@ -26,7 +27,14 @@ CARD_NAMES: dict[str, str] = {c["card_id"]: c["card_name"].lower() for c in _man
 
 def _query(api_url: str, query: str) -> dict:
     """Call the streaming endpoint and collect the done payload."""
-    result = {"answer": "", "citations": [], "latency_ms": {}, "retrieved_chunks": 0, "no_data": False, "error": None}
+    result = {
+        "answer": "",
+        "citations": [],
+        "latency_ms": {},
+        "retrieved_chunks": 0,
+        "no_data": False,
+        "error": None,
+    }
     start = time.monotonic()
 
     with httpx.stream(
@@ -58,7 +66,7 @@ def _query(api_url: str, query: str) -> dict:
                     result["citations"] = payload.get("citations", [])
                     result["latency_ms"] = payload.get("latency_ms", {})
                     result["retrieved_chunks"] = payload.get("retrieved_chunks", 0)
-                    result["no_data"] = (result["answer"] == "__no_data__")
+                    result["no_data"] = result["answer"] == "__no_data__"
                 elif event_type == "error":
                     result["error"] = payload.get("message")
 
@@ -105,8 +113,16 @@ def run(dataset_path: str, api_url: str) -> None:
         latencies.append(wall_ms)
 
         answered = not no_data and not res["error"]
-        kw_hit = _keyword_hit(answer, expected_keywords) if (answered and expected_keywords) else (not expected_keywords)
-        card_hit = _card_mention(answer, expected_cards) if (answered and expected_cards) else (not expected_cards)
+        kw_hit = (
+            _keyword_hit(answer, expected_keywords)
+            if (answered and expected_keywords)
+            else (not expected_keywords)
+        )
+        card_hit = (
+            _card_mention(answer, expected_cards)
+            if (answered and expected_cards)
+            else (not expected_cards)
+        )
         fallback_correct = (expect_no_data and no_data) or (not expect_no_data)
 
         row = {
@@ -124,7 +140,9 @@ def run(dataset_path: str, api_url: str) -> None:
         ans_flag = "✓" if answered else ("∅ fallback" if no_data else "✗ err")
         kw_flag = "✓" if kw_hit else ("—" if not expected_keywords else "✗")
         card_flag = "✓" if card_hit else ("—" if not expected_cards else "✗")
-        print(f"{qid:<6} {item['category']:<20} {ans_flag:<9} {kw_flag:<8} {card_flag:<8} {wall_ms:<6}  {query[:55]}")
+        print(
+            f"{qid:<6} {item['category']:<20} {ans_flag:<9} {kw_flag:<8} {card_flag:<8} {wall_ms:<6}  {query[:55]}"
+        )
 
     # ── Aggregate metrics ─────────────────────────────────────────────────────
     total = len(results)
@@ -134,9 +152,21 @@ def run(dataset_path: str, api_url: str) -> None:
     card_applicable = [r for r in answered_q if r.get("expected_cards")]
 
     answer_rate = len(answered_q) / total
-    fallback_acc = (sum(1 for r in fallback_q if r.get("fallback_correct")) / len(fallback_q)) if fallback_q else 1.0
-    kw_rate = (sum(1 for r in kw_applicable if r.get("keyword_hit")) / len(kw_applicable)) if kw_applicable else 1.0
-    card_rate = (sum(1 for r in card_applicable if r.get("card_mention")) / len(card_applicable)) if card_applicable else 1.0
+    fallback_acc = (
+        (sum(1 for r in fallback_q if r.get("fallback_correct")) / len(fallback_q))
+        if fallback_q
+        else 1.0
+    )
+    kw_rate = (
+        (sum(1 for r in kw_applicable if r.get("keyword_hit")) / len(kw_applicable))
+        if kw_applicable
+        else 1.0
+    )
+    card_rate = (
+        (sum(1 for r in card_applicable if r.get("card_mention")) / len(card_applicable))
+        if card_applicable
+        else 1.0
+    )
 
     latencies_sorted = sorted(latencies)
     p50 = latencies_sorted[len(latencies_sorted) // 2]

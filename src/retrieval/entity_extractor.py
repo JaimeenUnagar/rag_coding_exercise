@@ -16,12 +16,11 @@ _CARD_PATTERNS: list[tuple[re.Pattern, str]] = []
 for card in _manifest:
     name = card["card_name"].lower()
     # Keep only distinctive words (longer than 2 chars, not generic)
-    words = [
-        w for w in re.split(r"[\s/]+", name)
-        if len(w) > 2 and w not in _GENERIC_WORDS
-    ]
+    words = [w for w in re.split(r"[\s/]+", name) if len(w) > 2 and w not in _GENERIC_WORDS]
     if words:
-        pattern = re.compile(r"\b" + r"\b.*?\b".join(re.escape(w) for w in words) + r"\b", re.IGNORECASE)
+        pattern = re.compile(
+            r"\b" + r"\b.*?\b".join(re.escape(w) for w in words) + r"\b", re.IGNORECASE
+        )
         _CARD_PATTERNS.append((pattern, card["card_id"]))
 
 # Issuer → canonical issuer string
@@ -38,10 +37,24 @@ _ISSUER_PATTERNS: list[tuple[re.Pattern, str]] = [
 # Category keyword patterns
 _CATEGORY_PATTERNS: list[tuple[re.Pattern, str]] = [
     (re.compile(r"\bannual fee\b|\byearly fee\b", re.IGNORECASE), "fees"),
-    (re.compile(r"\breward[s]?\b|\bcashback\b|\bcash back\b|\bpoints\b|\bmiles\b", re.IGNORECASE), "rewards"),
-    (re.compile(r"\bapr\b|\binterest rate\b|\bvariable rate\b|\bpurchase rate\b", re.IGNORECASE), "apr"),
-    (re.compile(r"\bforeign transaction\b|\bforeign fee\b|\binternational\b", re.IGNORECASE), "foreign_transaction"),
-    (re.compile(r"\bbenefit[s]?\b|\bperk[s]?\b|\bprotection\b|\binsurance\b", re.IGNORECASE), "benefits"),
+    (
+        re.compile(
+            r"\breward[s]?\b|\bcashback\b|\bcash back\b|\bpoints\b|\bmiles\b", re.IGNORECASE
+        ),
+        "rewards",
+    ),
+    (
+        re.compile(r"\bapr\b|\binterest rate\b|\bvariable rate\b|\bpurchase rate\b", re.IGNORECASE),
+        "apr",
+    ),
+    (
+        re.compile(r"\bforeign transaction\b|\bforeign fee\b|\binternational\b", re.IGNORECASE),
+        "foreign_transaction",
+    ),
+    (
+        re.compile(r"\bbenefit[s]?\b|\bperk[s]?\b|\bprotection\b|\binsurance\b", re.IGNORECASE),
+        "benefits",
+    ),
     (re.compile(r"\bcredit limit\b|\bcredit line\b", re.IGNORECASE), "credit_limit"),
     (re.compile(r"\bminimum payment\b|\bpayment due\b", re.IGNORECASE), "payments"),
     (re.compile(r"\bpenalt\w*\b|\blate fee\b|\bdefault\b", re.IGNORECASE), "penalties"),
