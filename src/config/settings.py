@@ -31,7 +31,7 @@ class Settings(BaseSettings):
     sparse_top_k: int = Field(default=15, frozen=True)
     rrf_k: int = Field(default=60, frozen=True)
     rerank_top_n: int = Field(default=5, frozen=True)
-    retrieval_gate_threshold: float = Field(default=0.3, frozen=True)
+    retrieval_gate_threshold: float = Field(default=0.02, frozen=True)
     max_query_length: int = Field(default=500, frozen=True)
     max_llm_tokens: int = Field(default=1024, frozen=True)
 

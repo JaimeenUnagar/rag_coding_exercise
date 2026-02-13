@@ -6,7 +6,7 @@ from typing import AsyncGenerator
 from src.generation.citation_processor import CitationProcessor
 from src.generation.llm_generator import LLMGenerator
 from src.generation.prompt_builder import build_prompt
-from src.models.schemas import QueryRequest, RankedChunk
+from src.models.schemas import QueryFilters, QueryRequest, RankedChunk
 from src.retrieval.bm25_retriever import BM25Retriever
 from src.retrieval.entity_extractor import extract_filters
 from src.retrieval.hybrid_retriever import HybridRetriever
@@ -61,9 +61,17 @@ class RAGPipeline:
 
             # 2. Hybrid retrieval (embedding + BM25 + RRF)
             t0 = time.monotonic()
+            # Only use card_ids and issuers for DB filtering (categories are semantic labels, not DB values)
+            from src.models.schemas import QueryFilters as QF
+            # Only card_ids and issuers are real DB columns — categories are semantic labels
+            active_filters = QueryFilters(
+                card_ids=filters.card_ids,
+                issuers=filters.issuers,
+                is_comparison=filters.is_comparison,
+            ) if (filters.card_ids or filters.issuers) else None
             candidates = await self._hybrid_retriever.retrieve(
                 query=request.query,
-                filters=filters if (filters.card_ids or filters.issuers) else None,
+                filters=active_filters,
             )
             latency["retrieval"] = int((time.monotonic() - t0) * 1000)
 

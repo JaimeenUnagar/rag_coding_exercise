@@ -61,25 +61,25 @@ class VectorStore:
     ) -> list[ChunkRecord]:
         pool = await get_pool()
 
-        where_clauses = []
-        params: list = [str(embedding), top_k]
-        param_idx = 3
+        # Build WHERE clauses using inline literals for list filters
+        # to avoid asyncpg array type inference issues with mixed param types
+        where_parts = []
 
         if filters:
             if filters.card_ids:
-                where_clauses.append(f"card_id = ANY(${param_idx})")
-                params.append(filters.card_ids)
-                param_idx += 1
+                ids = ", ".join(f"'{v}'" for v in filters.card_ids)
+                where_parts.append(f"card_id IN ({ids})")
             if filters.issuers:
-                where_clauses.append(f"issuer = ANY(${param_idx})")
-                params.append(filters.issuers)
-                param_idx += 1
+                issuers = ", ".join(f"'{v}'" for v in filters.issuers)
+                where_parts.append(f"issuer IN ({issuers})")
             if filters.categories:
-                where_clauses.append(f"category = ANY(${param_idx})")
-                params.append(filters.categories)
-                param_idx += 1
+                cats = ", ".join(f"'{v}'" for v in filters.categories)
+                where_parts.append(f"category IN ({cats})")
 
-        where_sql = ("WHERE " + " AND ".join(where_clauses)) if where_clauses else ""
+        where_sql = ("WHERE " + " AND ".join(where_parts)) if where_parts else ""
+
+        # Pass embedding as literal string, top_k as single param
+        embedding_str = "[" + ",".join(str(v) for v in embedding) + "]"
 
         sql = f"""
             SELECT chunk_id, document_id, card_id, issuer, card_name, category,
@@ -87,12 +87,12 @@ class VectorStore:
                    effective_date, text, chunk_index, token_count, ingested_at
             FROM chunks
             {where_sql}
-            ORDER BY embedding <=> $1::vector
-            LIMIT $2
+            ORDER BY embedding <=> '{embedding_str}'::vector
+            LIMIT $1
         """
 
         async with pool.acquire() as conn:
-            rows = await conn.fetch(sql, *params)
+            rows = await conn.fetch(sql, top_k)
 
         return [_row_to_chunk(row) for row in rows]
 
