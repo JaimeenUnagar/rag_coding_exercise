@@ -17,6 +17,9 @@ pgvector==0.3.6
 # Retrieval
 rank_bm25==0.2.2
 
+# Utilities
+python-dotenv==1.0.1
+
 # PDF & ingestion
 pdfplumber==0.11.4
 boto3==1.35.80
