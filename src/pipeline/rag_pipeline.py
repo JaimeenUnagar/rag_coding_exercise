@@ -1,17 +1,16 @@
-import asyncio
 import json
 import time
-from typing import AsyncGenerator
+from collections.abc import AsyncGenerator
 
 from src.generation.citation_processor import CitationProcessor
 from src.generation.llm_generator import LLMGenerator
 from src.generation.prompt_builder import build_prompt
-from src.models.schemas import QueryFilters, QueryRequest, RankedChunk
+from src.models.schemas import QueryFilters, QueryRequest
 from src.retrieval.bm25_retriever import BM25Retriever
 from src.retrieval.entity_extractor import extract_filters
 from src.retrieval.hybrid_retriever import HybridRetriever
 from src.retrieval.reranker import Reranker
-from src.retrieval.retrieval_gate import FALLBACK_MESSAGE, RetrievalGate
+from src.retrieval.retrieval_gate import RetrievalGate
 from src.services.embedding_service import EmbeddingService
 from src.services.vector_store import VectorStore
 
@@ -50,25 +49,26 @@ class RAGPipeline:
         yield _sse("start", {"query_id": request.query_id, "query": request.query})
 
         try:
-            # 1. Extract filters
+            # 1. Extract filters from query text
             filters = extract_filters(request.query)
             if request.filters:
-                # Merge explicit filters from request with auto-detected ones
                 filters.card_ids = list(set(filters.card_ids + request.filters.card_ids))
                 filters.issuers = list(set(filters.issuers + request.filters.issuers))
                 filters.categories = list(set(filters.categories + request.filters.categories))
                 filters.is_comparison = filters.is_comparison or request.filters.is_comparison
 
-            # 2. Hybrid retrieval (embedding + BM25 + RRF)
+            # 2. Hybrid retrieval — only card_ids/issuers map to real DB columns;
+            #    categories are semantic labels handled post-retrieval by the reranker.
             t0 = time.monotonic()
-            # Only use card_ids and issuers for DB filtering (categories are semantic labels, not DB values)
-            from src.models.schemas import QueryFilters as QF
-            # Only card_ids and issuers are real DB columns — categories are semantic labels
-            active_filters = QueryFilters(
-                card_ids=filters.card_ids,
-                issuers=filters.issuers,
-                is_comparison=filters.is_comparison,
-            ) if (filters.card_ids or filters.issuers) else None
+            active_filters = (
+                QueryFilters(
+                    card_ids=filters.card_ids,
+                    issuers=filters.issuers,
+                    is_comparison=filters.is_comparison,
+                )
+                if (filters.card_ids or filters.issuers)
+                else None
+            )
             candidates = await self._hybrid_retriever.retrieve(
                 query=request.query,
                 filters=active_filters,
@@ -80,18 +80,21 @@ class RAGPipeline:
             ranked_chunks = await self._reranker.rerank(request.query, candidates)
             latency["rerank"] = int((time.monotonic() - t0) * 1000)
 
-            # 4. Retrieval gate
+            # 4. Retrieval gate — skip LLM if relevance is too low
             should_proceed, fallback = self._gate.check(ranked_chunks)
             if not should_proceed:
                 latency["llm"] = 0
                 latency["total"] = int((time.monotonic() - total_start) * 1000)
-                yield _sse("done", {
-                    "query_id": request.query_id,
-                    "answer": fallback,
-                    "citations": [],
-                    "latency_ms": latency,
-                    "retrieved_chunks": 0,
-                })
+                yield _sse(
+                    "done",
+                    {
+                        "query_id": request.query_id,
+                        "answer": fallback,
+                        "citations": [],
+                        "latency_ms": latency,
+                        "retrieved_chunks": 0,
+                    },
+                )
                 return
 
             # 5. Build prompt
@@ -105,21 +108,20 @@ class RAGPipeline:
                 yield _sse("token", {"text": token})
             latency["llm"] = int((time.monotonic() - t0) * 1000)
 
-            # 7. Process citations
+            # 7. Extract citations from completed answer
             citations = self._citation_processor.process(full_answer, ranked_chunks)
-
             latency["total"] = int((time.monotonic() - total_start) * 1000)
 
-            yield _sse("done", {
-                "query_id": request.query_id,
-                "answer": full_answer,
-                "citations": [c.model_dump() for c in citations],
-                "latency_ms": latency,
-                "retrieved_chunks": len(ranked_chunks),
-            })
+            yield _sse(
+                "done",
+                {
+                    "query_id": request.query_id,
+                    "answer": full_answer,
+                    "citations": [c.model_dump() for c in citations],
+                    "latency_ms": latency,
+                    "retrieved_chunks": len(ranked_chunks),
+                },
+            )
 
         except Exception as e:
-            yield _sse("error", {
-                "query_id": request.query_id,
-                "message": str(e),
-            })
+            yield _sse("error", {"query_id": request.query_id, "message": str(e)})

@@ -1,7 +1,7 @@
 from src.config.settings import settings
 from src.models.schemas import RankedChunk
 
-FALLBACK_MESSAGE = "Insufficient information in curated dataset."
+FALLBACK_MESSAGE = "__no_data__"
 
 
 class RetrievalGate:

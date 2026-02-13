@@ -1,5 +1,4 @@
 import asyncio
-from typing import Optional
 
 from src.models.schemas import ChunkRecord, QueryFilters
 from src.retrieval.bm25_retriever import BM25Retriever
@@ -46,7 +45,7 @@ class HybridRetriever:
     async def retrieve(
         self,
         query: str,
-        filters: Optional[QueryFilters] = None,
+        filters: QueryFilters | None = None,
         dense_top_k: int = 15,
         sparse_top_k: int = 15,
         rrf_k: int = 60,

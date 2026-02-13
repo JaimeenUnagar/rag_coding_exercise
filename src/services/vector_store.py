@@ -1,5 +1,3 @@
-from datetime import date, datetime
-from typing import Optional
 
 import asyncpg
 
@@ -57,7 +55,7 @@ class VectorStore:
         self,
         embedding: list[float],
         top_k: int = 15,
-        filters: Optional[QueryFilters] = None,
+        filters: QueryFilters | None = None,
     ) -> list[ChunkRecord]:
         pool = await get_pool()
 

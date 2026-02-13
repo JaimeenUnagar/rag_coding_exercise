@@ -19,10 +19,10 @@ load_dotenv()
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from src.db.client import close_pool, init_pool
-from src.models.schemas import ChunkRecord
-from src.services.embedding_service import EmbeddingService
-from src.services.vector_store import VectorStore
+from src.db.client import close_pool, init_pool  # noqa: E402
+from src.models.schemas import ChunkRecord  # noqa: E402
+from src.services.embedding_service import EmbeddingService  # noqa: E402
+from src.services.vector_store import VectorStore  # noqa: E402
 
 BATCH_SIZE = 100
 # OpenAI text-embedding-3-small pricing: $0.02 per 1M tokens
@@ -68,7 +68,7 @@ async def run(input_path: Path) -> None:
         texts = [c.text for c in batch]
         embeddings = await embedding_service.embed_documents(texts)
 
-        for chunk, embedding in zip(batch, embeddings):
+        for chunk, embedding in zip(batch, embeddings, strict=False):
             chunk.embedding = embedding
 
         batch_tokens = sum(c.token_count for c in batch)
@@ -86,7 +86,7 @@ async def run(input_path: Path) -> None:
     print(f"Total chunks upserted : {total_upserted}")
     print(f"Total tokens embedded : {total_tokens:,}")
     print(f"Estimated OpenAI cost : ${estimated_cost:.4f}")
-    print(f"\nNext step: run IVFFlat index in Supabase SQL editor:")
+    print("\nNext step: run IVFFlat index in Supabase SQL editor:")
     print("  CREATE INDEX chunks_embedding_idx ON chunks")
     print("      USING ivfflat (embedding vector_cosine_ops) WITH (lists = 45);")
 

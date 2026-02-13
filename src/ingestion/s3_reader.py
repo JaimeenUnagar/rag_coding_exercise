@@ -1,5 +1,5 @@
-import io
 import boto3
+
 from src.config.settings import settings
 
 

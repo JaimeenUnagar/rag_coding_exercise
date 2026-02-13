@@ -1,5 +1,4 @@
 import re
-from typing import Optional
 
 from rank_bm25 import BM25Okapi
 
@@ -28,7 +27,7 @@ class BM25Retriever:
         self,
         query: str,
         top_k: int = 15,
-        filters: Optional[QueryFilters] = None,
+        filters: QueryFilters | None = None,
     ) -> list[ChunkRecord]:
         if not self.is_ready:
             return []
@@ -37,7 +36,7 @@ class BM25Retriever:
         scores = self._bm25.get_scores(tokens)
 
         # Pair each chunk with its BM25 score
-        scored = list(zip(self._chunks, scores))
+        scored = list(zip(self._chunks, scores, strict=False))
 
         # Apply filters post-scoring
         if filters:

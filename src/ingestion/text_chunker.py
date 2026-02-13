@@ -1,7 +1,6 @@
 import io
 import re
 from datetime import date, datetime
-from typing import Optional
 
 import pdfplumber
 import tiktoken
@@ -85,7 +84,7 @@ def _extract_tables(page) -> list[str]:
 
 
 def extract_chunks(raw_doc: RawDocument) -> list[ChunkRecord]:
-    pdf_bytes = raw_doc.text.encode("latin-1") if isinstance(raw_doc.text, str) else raw_doc.text
+    raw_doc.text.encode("latin-1") if isinstance(raw_doc.text, str) else raw_doc.text
     raise NotImplementedError("Use chunk_pdf_bytes directly")
 
 
@@ -104,7 +103,7 @@ def chunk_pdf_bytes(
     current_section = "General"
     chunk_index = 0
     pending_text = ""
-    pending_page: Optional[int] = None
+    pending_page: int | None = None
     table_chunks: list[tuple[str, int]] = []  # (text, page_number)
 
     with pdfplumber.open(io.BytesIO(pdf_bytes)) as pdf:

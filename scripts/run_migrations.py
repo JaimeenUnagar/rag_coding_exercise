@@ -22,7 +22,7 @@ async def run() -> None:
     database_url = os.environ["DATABASE_URL"]
     sql = SCHEMA_PATH.read_text()
 
-    print(f"Connecting to database...")
+    print("Connecting to database...")
     conn = await asyncpg.connect(dsn=database_url)
 
     try:

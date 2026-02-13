@@ -1,5 +1,4 @@
 from datetime import date, datetime
-from typing import Optional
 
 from pydantic import BaseModel, Field
 from ulid import ULID
@@ -32,13 +31,13 @@ class ChunkRecord(BaseModel):
     section: str
     source_url: str
     source_document: str
-    page_number: Optional[int] = None
+    page_number: int | None = None
     effective_date: date
     text: str
     chunk_index: int
     token_count: int
     ingested_at: datetime = Field(default_factory=datetime.utcnow)
-    embedding: Optional[list[float]] = None  # 1536-dim; None until Phase 4
+    embedding: list[float] | None = None  # 1536-dim; None until Phase 4
 
 
 class QueryFilters(BaseModel):
@@ -50,7 +49,7 @@ class QueryFilters(BaseModel):
 
 class QueryRequest(BaseModel):
     query: str = Field(..., max_length=500)
-    filters: Optional[QueryFilters] = None
+    filters: QueryFilters | None = None
     query_id: str = Field(default_factory=_new_ulid)
 
 
@@ -79,7 +78,7 @@ class CardMetadata(BaseModel):
     category: str
     effective_date: date
     source_url: str
-    chunk_count: Optional[int] = None
+    chunk_count: int | None = None
 
 
 class RankedChunk(BaseModel):

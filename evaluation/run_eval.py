@@ -13,7 +13,6 @@ Usage:
 """
 import argparse
 import json
-import re
 import time
 from pathlib import Path
 
@@ -187,7 +186,7 @@ def run(dataset_path: str, api_url: str) -> None:
     report_lines = [
         "# Evaluation Report\n",
         "## Summary\n",
-        f"| Metric | Value | Target | Pass |\n|--------|-------|--------|------|\n",
+        "| Metric | Value | Target | Pass |\n|--------|-------|--------|------|\n",
     ]
     for k, v in metrics.items():
         target = targets.get(k)
@@ -199,7 +198,7 @@ def run(dataset_path: str, api_url: str) -> None:
 
     report_lines += [
         "\n## Per-Question Results\n",
-        f"| ID | Category | Answered | KW Hit | Card Mention | ms |\n|-----|----------|----------|--------|--------------|----|\n",
+        "| ID | Category | Answered | KW Hit | Card Mention | ms |\n|-----|----------|----------|--------|--------------|----|\n",
     ]
     for r in results:
         if "error" in r and r["error"]:

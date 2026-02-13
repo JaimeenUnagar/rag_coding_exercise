@@ -19,10 +19,10 @@ load_dotenv()
 # Add project root to path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from ulid import ULID
+from ulid import ULID  # noqa: E402
 
-from src.ingestion.s3_reader import read_pdf_bytes
-from src.ingestion.text_chunker import chunk_pdf_bytes
+from src.ingestion.s3_reader import read_pdf_bytes  # noqa: E402
+from src.ingestion.text_chunker import chunk_pdf_bytes  # noqa: E402
 
 
 def main():
