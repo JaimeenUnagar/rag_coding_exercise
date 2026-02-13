@@ -1,0 +1,35 @@
+# Web framework
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+pydantic==2.10.3
+pydantic-settings==2.7.0
+
+# LLM / AI
+anthropic==0.40.0
+openai==1.57.0
+cohere==5.11.4
+tiktoken==0.8.0
+
+# Database
+asyncpg==0.30.0
+pgvector==0.3.6
+
+# Retrieval
+rank_bm25==0.2.2
+
+# PDF & ingestion
+pdfplumber==0.11.4
+boto3==1.35.80
+httpx==0.28.1
+tenacity==9.0.0
+
+# Observability
+structlog==24.4.0
+prometheus-fastapi-instrumentator==7.0.0
+opentelemetry-sdk==1.29.0
+opentelemetry-instrumentation-fastapi==0.50b0
+python-ulid==3.0.0
+
+# Evaluation
+ragas==0.2.13
+datasets==3.2.0
